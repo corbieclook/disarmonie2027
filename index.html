@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Disarmonie Gotiche — Biglietteria del Grand Tour Gotico Europeo 2027</title>
+
+  <!-- Google Fonts: UnifrakturMaguntia, Grenze Gotisch, IM Fell English, Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Grenze+Gotisch:wght@500;600;700&family=IM+Fell+English:ital@0;1&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            velvetNight: '#131014',
+            velvetDeep: '#0b090c',
+            velvetPanel: '#1b161e',
+            parchmentLight: '#f3ead8',
+            parchmentDark: '#efe4ce',
+            parchmentDeep: '#e5d5b7',
+            bookIvory: '#faf4e8',
+            ironInk: '#1f1916',
+            ironMuted: '#4a3c31',
+            sepiaBorder: '#8c7355',
+            sepiaSoft: '#bfa98a',
+            burnishedGold: '#9c7a44',
+            brightGold: '#c69e5b',
+            waxCrimson: '#8b1e24',
+            waxCrimsonHover: '#a1242b'
+          },
+          fontFamily: {
+            blackletter: ['"UnifrakturMaguntia"', 'serif'],
+            gothic: ['"Grenze Gotisch"', 'serif'],
+            fell: ['"IM Fell English"', 'serif'],
+            garamond: ['"Cormorant Garamond"', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Sfondo nero-velluto gotico notturno (#131014) con vignettatura calda */
+    html, body {
+      background-color: #131014;
+      color: #efe4ce;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(156, 122, 68, 0.14) 0%, rgba(19, 16, 20, 0.78) 50%, #0b090c 100%);
+      background-attachment: fixed;
+    }
+
+    /* Pannello superiore del viaggiatore in velluto e oro brunito */
+    .brass-traveler-panel {
+      background: linear-gradient(180deg, rgba(28, 23, 31, 0.96) 0%, rgba(17, 13, 19, 0.98) 100%);
+      border: 1px solid rgba(156, 122, 68, 0.55);
+      box-shadow:
+        0 20px 44px -12px rgba(0, 0, 0, 0.88),
+        inset 0 0 0 3px #131014,
+        inset 0 0 0 4px rgba(156, 122, 68, 0.25);
+    }
+
+    /* BIGLIETTO FERROVIARIO E MARITTIMO DELL'800 IN CARTA PERGAMENA (#f3ead8 -> #efe4ce) */
+    .vintage-ticket-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      color: #1f1916;
+      background: linear-gradient(165deg, #f3ead8 0%, #efe4ce 58%, #e5d5b7 100%);
+      border-radius: 14px;
+      border: 1.5px solid #8c7355;
+      box-shadow:
+        0 22px 46px -12px rgba(0, 0, 0, 0.88),
+        0 2px 10px rgba(0, 0, 0, 0.55),
+        inset 0 0 32px rgba(140, 115, 85, 0.18);
+      overflow: hidden;
+    }
+
+    /* Doppia cornice seppia/bronzo (#8c7355) */
+    .double-sepia-frame {
+      position: relative;
+      border: 1px solid #8c7355;
+      outline: 1px solid rgba(140, 115, 85, 0.52);
+      outline-offset: -4px;
+      border-radius: 10px;
+    }
+
+    /* Angoli incisi ottocenteschi */
+    .engraved-corner {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-color: #8c7355;
+      pointer-events: none;
+    }
+    .ec-tl { top: 6px; left: 6px; border-top: 1.5px solid; border-left: 1.5px solid; }
+    .ec-tr { top: 6px; right: 6px; border-top: 1.5px solid; border-right: 1.5px solid; }
+    .ec-bl { bottom: 6px; left: 6px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+    .ec-br { bottom: 6px; right: 6px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+    /* PERFORAZIONE ORIZZONTALE CON MEZZE LUNE LATERALI (#131014) — TALLONCINO SEMPRE IN BASSO */
+    .ticket-perforation-bar {
+      position: relative;
+      width: 100%;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ticket-perforation-dashed {
+      width: calc(100% - 30px);
+      height: 0;
+      border-top: 2px dashed #a88f6e;
+    }
+
+    .ticket-notch-left,
+    .ticket-notch-right {
+      position: absolute;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background-color: #131014;
+      border: 1.5px solid #8c7355;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8);
+      transform: translateY(-50%);
+      z-index: 5;
+    }
+
+    .ticket-notch-left {
+      left: -13px;
+    }
+
+    .ticket-notch-right {
+      right: -13px;
+    }
+
+    /* Talloncino inferiore di convalida */
+    .ticket-bottom-stub {
+      background: linear-gradient(180deg, rgba(224, 206, 177, 0.35) 0%, rgba(210, 189, 155, 0.72) 100%);
+    }
+
+    /* Riquadro di ogni singolo libro */
+    .book-option-card {
+      background-color: #faf4e8;
+      border: 1px solid #c9b596;
+      transition: all 0.2s ease;
+    }
+
+    .book-option-card:hover {
+      border-color: #8c7355;
+    }
+
+    .book-option-card.is-selected {
+      background: linear-gradient(135deg, #fbf0ec 0%, #f7ebdc 100%);
+      border-color: #8b1e24;
+      box-shadow:
+        0 4px 12px rgba(139, 30, 36, 0.10),
+        inset 0 0 0 1px rgba(139, 30, 36, 0.22);
+    }
+
+    /* Timbro postale cremisi inclinato "OBLITERATO" */
+    .crimson-postmark {
+      color: #8b1e24;
+      transform: rotate(-3.5deg);
+      user-select: none;
+      animation: stampPress 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes stampPress {
+      0% {
+        opacity: 0;
+        transform: scale(1.26) rotate(-10deg);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(0.97) rotate(-2.5deg);
+      }
+      100% {
+        opacity: 0.96;
+        transform: scale(1) rotate(-3.5deg);
+      }
+    }
+
+    /* Barra avanzamento oro brunito e ceralacca */
+    .grand-tour-progress {
+      background: linear-gradient(90deg, #8b1e24 0%, #a32930 48%, #c69e5b 100%);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Sfondo modale */
+    .velvet-modal-backdrop {
+      background-color: rgba(10, 8, 11, 0.88);
+      backdrop-filter: blur(5px);
+    }
+
+    /* Scrollbar discreta */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #131014;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3d323b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9c7a44;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-waxCrimson selection:text-parchmentLight">
+
+  <!-- CONTENITORE PRINCIPALE MOBILE-FIRST -->
+  <div class="max-w-[700px] mx-auto px-3.5 sm:px-5 py-8 sm:py-12">
+
+    <!-- INTESTAZIONE CON CANDELA GOTICA INCISA A TRATTO TRATTEGGIATO -->
+    <header class="text-center mb-8 sm:mb-10">
+      <div class="flex justify-center mb-3.5">
+        <div class="w-16 h-16 rounded-full border border-burnishedGold/55 bg-velvetPanel/90 flex items-center justify-center text-brightGold shadow-[0_0_26px_rgba(156,122,68,0.18)]">
+          <!-- Candela gotica incisa con alone tratteggiato -->
+          <svg class="w-10 h-10" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="20" cy="13" r="9.8" stroke-dasharray="2.3 2.2" opacity="0.85" />
+            <circle cx="20" cy="13" r="6.2" stroke-dasharray="1.4 2.1" opacity="0.58" />
+            <path d="M20 7C18 10 17.3 11.8 17.3 13.4C17.3 15 18.5 16.2 20 16.2C21.5 16.2 22.7 15 22.7 13.4C22.7 11.8 22 10 20 7Z" />
+            <path d="M20 11.2V14.5" stroke-width="1.1" />
+            <path d="M16.8 18H23.2V31H16.8V18Z" />
+            <path d="M16.8 20.8C18.2 21.8 19 21.4 19.4 23.2" />
+            <path d="M23.2 20C22 20.8 21.6 22 21.6 23" />
+            <path d="M11.5 31H28.5" />
+            <path d="M13.8 31C14.6 33 16.4 33.8 20 33.8C23.6 33.8 25.4 33 26.2 31" />
+            <path d="M28 31C30.2 31 31.5 29.5 31.5 27.9C31.5 26.4 30.3 25.4 28.9 25.7" />
+          </svg>
+        </div>
+      </div>
+
+      <p class="font-garamond font-semibold uppercase tracking-[0.22em] text-xs sm:text-[13px] text-brightGold mb-1.5">
+        Gruppo di Lettura &bull; Edizione 2027
+      </p>
+
+      <h1 class="font-blackletter text-[2.55rem] sm:text-[3.5rem] text-parchmentLight tracking-wide leading-tight drop-shadow-[0_4px_14px_rgba(0,0,0,0.9)]">
+        Disarmonie Gotiche
+      </h1>
+
+      <h2 class="font-gothic text-2xl sm:text-[2.15rem] font-semibold text-brightGold tracking-wider mt-1">
+        Biglietteria del Grand Tour Gotico Europeo
+      </h2>
+
+      <p class="font-fell italic text-[16.5px] sm:text-[18.5px] text-parchmentDark/85 max-w-lg mx-auto mt-2.5 leading-relaxed">
+        Lettura lenta e flessibile: due mesi per ogni tappa, zero pressione e libertà di scegliere uno o più libri lungo la rotta.
+      </p>
+
+      <!-- Divisore inciso -->
+      <div class="flex items-center justify-center gap-3 mt-4 text-brightGold/80">
+        <span class="h-[1px] w-12 sm:w-20 bg-gradient-to-r from-transparent to-burnishedGold/70"></span>
+        <svg class="w-4 h-4 text-brightGold" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+          <path d="M8 1.5L9.8 6.2L14.5 8L9.8 9.8L8 14.5L6.2 9.8L1.5 8L6.2 6.2L8 1.5Z" />
+          <circle cx="8" cy="8" r="5.8" stroke-dasharray="1.6 1.8" opacity="0.72" />
+        </svg>
+        <span class="text-xs tracking-[0.22em] uppercase font-garamond font-semibold text-parchmentDark/80">
+          6 Tappe &bull; 14 Libri
+        </span>
+        <svg class="w-4 h-4 text-brightGold" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+          <path d="M8 1.5L9.8 6.2L14.5 8L9.8 9.8L8 14.5L6.2 9.8L1.5 8L6.2 6.2L8 1.5Z" />
+          <circle cx="8" cy="8" r="5.8" stroke-dasharray="1.6 1.8" opacity="0.72" />
+        </svg>
+        <span class="h-[1px] w-12 sm:w-20 bg-gradient-to-l from-transparent to-burnishedGold/70"></span>
+      </div>
+    </header>
+
+    <!-- PANNELLO DEL VIAGGIATORE -->
+    <section aria-label="Pannello del Viaggiatore" class="brass-traveler-panel rounded-2xl p-4 sm:p-6 mb-9 sm:mb-10">
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 sm:gap-4 items-end">
+        <!-- Campo nome o @handle Instagram -->
+        <div class="sm:col-span-6">
+          <label for="traveler-name-input" class="block font-garamond font-semibold text-xs uppercase tracking-[0.16em] text-brightGold mb-1.5">
+            Nome del viaggiatore o @handle Instagram
+          </label>
+          <div class="relative flex items-center">
+            <span class="absolute left-3.5 text-brightGold pointer-events-none">
+              <svg class="w-4 h-4" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.5 2.5C11.2 3.2 8.2 5.7 6.5 9.2L4.2 13.8L8.8 11.5C12.3 9.8 14.8 6.8 15.5 3.5L14.5 2.5Z" />
+                <path d="M2.5 15.5L6.5 11.5" stroke-dasharray="1.8 1.6" />
+              </svg>
+            </span>
+            <input
+              id="traveler-name-input"
+              type="text"
+              maxlength="36"
+              autocomplete="off"
+              placeholder="es. @viaggiatore_notturno"
+              class="w-full min-h-[46px] bg-velvetDeep/90 border border-burnishedGold/50 focus:border-brightGold rounded-xl pl-10 pr-3.5 py-2 font-fell text-lg text-parchmentLight placeholder-parchmentDark/35 focus:outline-none transition"
+            />
+          </div>
+        </div>
+
+        <!-- Pulsante Passaporto del Viaggiatore -->
+        <div class="sm:col-span-6">
+          <button
+            id="btn-open-passport"
+            type="button"
+            class="w-full min-h-[46px] inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl bg-gradient-to-b from-parchmentLight to-parchmentDeep hover:from-white hover:to-parchmentLight text-ironInk font-gothic text-xl font-bold tracking-wider border border-burnishedGold shadow-lg transition active:scale-[0.99] cursor-pointer"
+          >
+            <svg class="w-5 h-5 text-waxCrimson shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" stroke-dasharray="2.4 2" />
+              <circle cx="12" cy="12" r="6.6" />
+              <polygon points="12,6.8 14,10.8 12,17.2 10,13.2" />
+              <circle cx="12" cy="12" r="1.1" fill="currentColor" />
+            </svg>
+            <span>Passaporto del Viaggiatore</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Riepilogo progressi live -->
+      <div class="mt-4 pt-4 border-t border-burnishedGold/25">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-base sm:text-lg mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-parchmentDark/85">Tappe obliterate:</span>
+            <strong id="summary-tickets-count" class="font-gothic text-xl text-brightGold tracking-wide">0 / 6</strong>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-parchmentDark/85">Libri in valigia:</span>
+            <strong id="summary-books-count" class="font-gothic text-xl text-brightGold tracking-wide">0 / 14</strong>
+          </div>
+        </div>
+
+        <div class="w-full h-2.5 bg-velvetDeep rounded-full overflow-hidden border border-burnishedGold/45 p-[1px]">
+          <div id="tour-progress-bar" class="h-full rounded-full grand-tour-progress" style="width: 0%"></div>
+        </div>
+
+        <p class="mt-2.5 text-sm italic text-parchmentDark/70">
+          I tuoi progressi restano salvati in automatico sul browser di questo dispositivo.
+        </p>
+      </div>
+    </section>
+
+    <!-- ELENCO DEI 6 BIGLIETTI DELLE TAPPE (TALLONCINO SEMPRE IN BASSO) -->
+    <main id="tickets-list" class="space-y-8 sm:space-y-10">
+      <!-- Generato via JavaScript -->
+    </main>
+
+    <!-- FOOTER CON MOTTO E PULSANTE DISCRETO AZZERA PASSAPORTO -->
+    <footer class="mt-12 pt-8 border-t border-burnishedGold/25 text-center space-y-3">
+      <p class="font-fell italic text-lg sm:text-xl text-parchmentLight/90">
+        Lettura lenta e flessibile &middot; Nessuna fretta, nessun obbligo
+      </p>
+      <p class="font-blackletter text-2xl text-brightGold/90 tracking-wide">
+        Disarmonie Gotiche &bull; 2027
+      </p>
+      <div class="pt-2">
+        <button
+          id="btn-open-reset"
+          type="button"
+          class="inline-flex items-center gap-1.5 text-parchmentDark/55 hover:text-brightGold underline decoration-burnishedGold/40 hover:decoration-brightGold text-sm transition cursor-pointer py-1 px-2"
+        >
+          <span>Azzera passaporto e biglietti su questo dispositivo</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODALE PASSAPORTO DEL VIAGGIATORE (OTTIMIZZATA PER SCREENSHOT INSTAGRAM STORIES) -->
+  <div
+    id="passport-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-4 velvet-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="passport-heading"
+  >
+    <div class="w-full max-w-[400px] max-h-[94vh] overflow-y-auto">
+      <!-- Scheda verticale in carta pergamena con incisioni coordinate -->
+      <div class="rounded-2xl p-2.5 sm:p-3 border-2 border-sepiaBorder shadow-2xl" style="background: linear-gradient(165deg, #f3ead8 0%, #efe4ce 58%, #e5d5b7 100%); color: #1f1916;">
+        <div class="double-sepia-frame p-3.5 sm:p-4">
+          <span class="engraved-corner ec-tl"></span>
+          <span class="engraved-corner ec-tr"></span>
+          <span class="engraved-corner ec-bl"></span>
+          <span class="engraved-corner ec-br"></span>
+
+          <!-- Intestazione Passaporto -->
+          <div class="text-center border-b border-sepiaSoft pb-2.5 mb-2.5">
+            <div class="flex items-center justify-center gap-1.5 text-ironMuted mb-0.5">
+              <svg class="w-4 h-4 text-waxCrimson" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke-dasharray="2.2 2" />
+                <path d="M12 5.2L13.8 10.2L18.8 12L13.8 13.8L12 18.8L10.2 13.8L5.2 12L10.2 10.2L12 5.2Z" />
+              </svg>
+              <span class="text-[10.5px] uppercase tracking-[0.2em] font-semibold">
+                Lasciapassare Europeo &bull; 2027
+              </span>
+            </div>
+            <h3 id="passport-heading" class="font-blackletter text-[1.82rem] text-ironInk leading-tight">
+              Disarmonie Gotiche
+            </h3>
+            <p class="font-gothic text-base font-semibold text-waxCrimson tracking-wider -mt-0.5">
+              Passaporto del Viaggiatore
+            </p>
+          </div>
+
+          <!-- Nome Viaggiatore e Contatori -->
+          <div class="flex items-center justify-between gap-2 bg-bookIvory/90 rounded-lg px-3 py-2 mb-3 border border-sepiaSoft">
+            <div class="min-w-0">
+              <span class="block text-[10px] uppercase tracking-[0.16em] text-ironMuted font-semibold">
+                Viaggiatore
+              </span>
+              <span id="passport-traveler-display" class="font-fell text-lg text-ironInk font-bold truncate block">
+                Viaggiatore Notturno
+              </span>
+            </div>
+            <div class="text-right shrink-0">
+              <span id="passport-stamps-badge" class="block font-gothic text-base font-bold text-waxCrimson leading-tight">
+                0/6 Tappe
+              </span>
+              <span id="passport-books-badge" class="block text-xs font-semibold text-ironMuted">
+                0/14 in valigia
+              </span>
+            </div>
+          </div>
+
+          <!-- Griglia dei 6 Timbri delle Tappe -->
+          <div class="mb-3">
+            <p class="text-[10.5px] uppercase tracking-[0.16em] text-ironMuted font-semibold mb-1.5">
+              Visti di Transito &bull; 6 Tappe
+            </p>
+            <div id="passport-visas-grid" class="grid grid-cols-3 gap-1.5">
+              <!-- Popolato via JS -->
+            </div>
+          </div>
+
+          <!-- Elenco di tutti i libri spuntati -->
+          <div class="border-t border-dashed border-sepiaBorder/70 pt-2.5">
+            <p class="text-[10.5px] uppercase tracking-[0.16em] text-ironMuted font-semibold mb-1.5">
+              Libri in Valigia (<span id="passport-books-total">0</span>)
+            </p>
+            <div id="passport-books-by-stage" class="space-y-1.5 text-[13.5px] leading-snug">
+              <!-- Popolato via JS -->
+            </div>
+          </div>
+
+          <!-- Chiusura scheda -->
+          <div class="mt-3 pt-2 border-t border-sepiaSoft text-center">
+            <p class="font-fell italic text-[13px] text-waxCrimson font-semibold">
+              #disarmoniegotiche &bull; Grand Tour Gotico Europeo 2027
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra di controllo fuori dall'area screenshot -->
+      <div class="mt-2.5 flex items-center justify-between gap-2 px-1">
+        <p class="text-xs sm:text-sm text-parchmentLight/85 italic leading-snug">
+          Fai uno screenshot alla scheda in pergamena per le tue Instagram Stories.
+        </p>
+        <button
+          id="btn-close-passport"
+          type="button"
+          class="min-h-[40px] px-4 py-1.5 rounded-xl bg-brightGold hover:bg-parchmentLight text-ironInk font-gothic text-lg font-bold tracking-wider transition cursor-pointer shrink-0"
+        >
+          Chiudi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE DI CONFERMA PER AZZERARE IL PASSAPORTO -->
+  <div
+    id="reset-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 velvet-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reset-heading"
+  >
+    <div class="max-w-sm w-full rounded-2xl p-3 border-2 border-sepiaBorder shadow-2xl" style="background: linear-gradient(165deg, #f3ead8 0%, #e5d5b7 100%); color: #1f1916;">
+      <div class="double-sepia-frame p-4 text-center">
+        <span class="engraved-corner ec-tl"></span>
+        <span class="engraved-corner ec-tr"></span>
+        <span class="engraved-corner ec-bl"></span>
+        <span class="engraved-corner ec-br"></span>
+
+        <h4 id="reset-heading" class="font-gothic text-2xl font-bold text-ironInk mb-1.5">
+          Azzerare il Passaporto?
+        </h4>
+        <p class="text-base text-ironMuted mb-4 leading-snug">
+          Tutti i biglietti obliterati e i libri messi in valigia su questo dispositivo verranno rimossi.
+        </p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            id="btn-cancel-reset"
+            type="button"
+            class="min-h-[42px] px-3 py-2 rounded-xl border border-sepiaBorder bg-bookIvory hover:bg-white text-ironInk font-gothic text-lg font-semibold transition cursor-pointer"
+          >
+            Annulla
+          </button>
+          <button
+            id="btn-confirm-reset"
+            type="button"
+            class="min-h-[42px] px-3 py-2 rounded-xl bg-waxCrimson hover:bg-waxCrimsonHover text-parchmentLight font-gothic text-lg font-semibold transition cursor-pointer"
+          >
+            Conferma
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICA TOAST DISCRETA -->
+  <div
+    id="toast-banner"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300 max-w-[92vw]"
+  >
+    <div class="bg-velvetPanel border border-brightGold/70 text-parchmentLight px-4 py-2 rounded-full shadow-2xl text-sm sm:text-base flex items-center gap-2">
+      <svg class="w-3.5 h-3.5 text-brightGold shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="M8 1.5L9.8 6.2L14.5 8L9.8 9.8L8 14.5L6.2 9.8L1.5 8L6.2 6.2L8 1.5Z" />
+      </svg>
+      <span id="toast-message" class="truncate">Progressi salvati</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * COLLEZIONE DI INCISIONI OTTOCENTESCHE IN SVG A TRATTO SOTTILE E TRATTEGGIATO (ZERO EMOJI)
+     */
+    const ETCHED_ICONS = {
+      // 6 Emblemi su misura per ciascuna Nazione
+      nations: {
+        // 1) Spagna: Arco e campanile gotico con aureola tratteggiata
+        spagna: `
+          <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="18" r="15" stroke-dasharray="2.4 2.2" opacity="0.72" />
+            <path d="M18 5.2V8.2M16.4 6.7H19.6" />
+            <path d="M18 8.2L13.8 15.2H22.2L18 8.2Z" />
+            <path d="M14.2 15.2V28.5H21.8V15.2" />
+            <path d="M16.2 28.5V21.2C16.2 19.4 18 18.2 18 18.2C18 18.2 19.8 19.4 19.8 21.2V28.5" />
+            <circle cx="18" cy="13" r="1.2" />
+            <path d="M10.5 28.5H25.5" />
+            <path d="M9.8 14.5C8.5 17.5 8.8 21 10.2 23.8" stroke-dasharray="1.8 1.8" opacity="0.75" />
+          </svg>
+        `,
+        // 2) Francia: Specchio ovale antico con riflessi tratteggiati
+        francia: `
+          <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <ellipse cx="18" cy="16" rx="9.5" ry="11.8" />
+            <ellipse cx="18" cy="16" rx="7.1" ry="9.2" stroke-dasharray="2.1 1.9" opacity="0.82" />
+            <path d="M14.8 12.5L20.8 19.8" stroke-dasharray="2.2 1.8" />
+            <path d="M16.8 10.8L21.5 16.5" stroke-dasharray="1.5 1.9" opacity="0.8" />
+            <path d="M18 2.8L19.3 4.4L18 4.2L16.7 4.4L18 2.8Z" />
+            <path d="M15.5 27.6L14.6 31.8H21.4L20.5 27.6" />
+            <path d="M12.5 31.8H23.5" />
+          </svg>
+        `,
+        // 3) Italia: Bifora gotica affacciata sulle onde del lago
+        italia: `
+          <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="18" r="15" stroke-dasharray="2.4 2.2" opacity="0.65" />
+            <path d="M11 23.2V14.2C11 9.6 18 6.2 18 6.2C18 6.2 25 9.6 25 14.2V23.2" />
+            <path d="M11 16.2C11 13.6 14.5 11.8 14.5 11.8C14.5 11.8 18 13.6 18 16.2V23.2" />
+            <path d="M18 16.2C18 13.6 21.5 11.8 21.5 11.8C21.5 11.8 25 13.6 25 16.2V23.2" />
+            <circle cx="18" cy="9.8" r="1.5" />
+            <path d="M9.5 23.2H26.5" />
+            <path d="M9.8 26.2C12 25.2 14.2 27.2 16.4 26.2C18.6 25.2 20.8 27.2 23 26.2C24.4 25.6 25.4 26 26.2 26.4" stroke-dasharray="2.3 1.8" />
+            <path d="M12.2 29.2C14.4 28.4 16.6 30 18.8 29.2C21 28.4 22.5 29.8 24 29.2" stroke-dasharray="1.8 2" />
+          </svg>
+        `,
+        // 4) Germania: Ingranaggio d'automa e falce lunare romantica
+        germania: `
+          <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="18" r="14.8" stroke-dasharray="2.2 2.2" opacity="0.72" />
+            <circle cx="16.5" cy="19.5" r="5.8" />
+            <circle cx="16.5" cy="19.5" r="2.2" stroke-dasharray="1.5 1.5" />
+            <path d="M16.5 11.5V13.7M16.5 25.3V27.5M8.5 19.5H10.7M22.3 19.5H24.5" />
+            <path d="M10.9 13.9L12.5 15.5M20.5 23.5L22.1 25.1M22.1 13.9L20.5 15.5M12.5 23.5L10.9 25.1" />
+            <path d="M23.5 7.5C26.8 8.8 28.5 12.6 27.2 15.9C26.4 17.9 24.7 19.3 22.7 19.8C24.8 17.8 25.4 14.5 24.1 11.6C23.5 10.2 22.4 9 21.1 8.3C21.9 7.8 22.7 7.5 23.5 7.5Z" />
+          </svg>
+        `,
+        // 5) Regno Unito: Arco d'abbazia in rovina nella brughiera scozzese
+        'regno-unito': `
+          <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 26.2V15.2C10 9.8 18 5.8 18 5.8C18 5.8 26 9.8 26 15.2V21.2" />
+            <path d="M13.5 26.2V16.2C13.5 12.5 18 9.4 18 9.4C18 9.4 22.5 12.5 22.5 16.2V23.8" stroke-dasharray="2.2 1.8" />
+            <path d="M23.8 21.4L26.8 23.2V26.2" />
+            <path d="M7.5 26.2H28.5" />
+            <path d="M8.5 29H24.5" stroke-dasharray="2.8 2" />
+            <path d="M13 31.5H27.5" stroke-dasharray="2 2.2" />
+          </svg>
+        `,
+        // 6) Irlanda: Croce celtica e onde sulle scogliere
+        irlanda: `
+          <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="13.8" r="9.5" stroke-dasharray="2.2 2.2" opacity="0.68" />
+            <circle cx="18" cy="13.5" r="4.4" />
+            <path d="M16.5 6.8H19.5V25H16.5V6.8Z" />
+            <path d="M11.2 12H24.8V15H11.2V12Z" />
+            <path d="M9.5 25.2L13.5 23.8H22.5L26.5 25.2" />
+            <path d="M8.8 27.6C11.3 26.4 13.8 28.8 16.3 27.6C18.8 26.4 21.3 28.8 23.8 27.6C25.3 26.9 26.3 27.3 27.4 27.9" stroke-dasharray="2.4 1.8" />
+            <path d="M10.5 30.4C13 29.4 15.5 31.4 18 30.4C20.5 29.4 23 31.4 25.5 30.4" stroke-dasharray="2 2" />
+          </svg>
+        `
+      },
+
+      // Mini-icona Rosa dei venti / Bussola d'epoca per i luoghi
+      compassRose: `
+        <svg class="w-4 h-4 shrink-0 text-waxCrimson" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="9" r="7.4" stroke-dasharray="2 1.8" opacity="0.82" />
+          <path d="M9 2.5L10.7 7.3L15.5 9L10.7 10.7L9 15.5L7.3 10.7L2.5 9L7.3 7.3L9 2.5Z" />
+          <circle cx="9" cy="9" r="1.1" fill="currentColor" />
+        </svg>
+      `,
+
+      // Mini-icona Locomotiva a vapore ottocentesca (mezzi terrestri)
+      steamLocomotive: `
+        <svg class="w-4 h-4 shrink-0 text-ironMuted" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.5 3.5C6 2.2 8.2 2.2 9.8 3.2" stroke-dasharray="1.6 1.6" />
+          <path d="M3.2 7.5H11.5V12.5H2.5V9.5L3.2 7.5Z" />
+          <path d="M11.5 5.5H15.2V12.5H11.5V5.5Z" />
+          <path d="M5 5V7.5M4.2 5H5.8" />
+          <circle cx="5.2" cy="13.8" r="1.7" />
+          <circle cx="9.5" cy="13.8" r="1.7" />
+          <circle cx="13.6" cy="13.8" r="1.7" />
+        </svg>
+      `,
+
+      // Mini-icona Veliero / Piroscafo postale (mezzi marittimi)
+      postalVessel: `
+        <svg class="w-4 h-4 shrink-0 text-ironMuted" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 2.5V11.5" />
+          <path d="M9 3.2L14.2 10.2H9" />
+          <path d="M8.8 4.6L4.2 10.2H8.8" stroke-dasharray="1.8 1.5" />
+          <path d="M2.5 11.5H15.5L13.6 14.2H4.4L2.5 11.5Z" />
+          <path d="M2.2 16C4.5 15.2 6.8 16.8 9 16C11.2 15.2 13.5 16.8 15.8 16" stroke-dasharray="1.8 1.6" />
+        </svg>
+      `,
+
+      // Piccolo rosone gotico inciso per il "Titolo di punta" (nessuna stella emoji)
+      gothicRosette: `
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.6" stroke-dasharray="1.8 1.6" />
+          <path d="M8 2.2L9.5 6.5L13.8 8L9.5 9.5L8 13.8L6.5 9.5L2.2 8L6.5 6.5L8 2.2Z" />
+          <circle cx="8" cy="8" r="1.5" />
+        </svg>
+      `,
+
+      // Caselle punzonate per "Scegli" / "In valigia"
+      boxEmpty: `
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+          <rect x="2" y="2" width="12" height="12" rx="2" stroke-dasharray="2.4 1.6" />
+        </svg>
+      `,
+      boxChecked: `
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="1.8" y="1.8" width="12.4" height="12.4" rx="2" />
+          <path d="M4.5 8.3L7 10.8L11.6 5.2" />
+        </svg>
+      `,
+
+      // Punzonatrice biglietto per il bottone sul talloncino
+      ticketPunch: `
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.2" y="4.5" width="15.6" height="11" rx="2" />
+          <path d="M7 4.5V15.5" stroke-dasharray="1.8 1.8" />
+          <circle cx="12.5" cy="10" r="2.6" />
+        </svg>
+      `
+    };
+
+    /**
+     * DATI DEFINITIVI DELLE 6 TAPPE E DEI 14 LIBRI
+     * - Nessun editore accanto ai titoli
+     * - Tappa III ITALIA priva di qualsiasi riferimento a Londra o Londra 1890
+     */
+    const STAGES_DATA = [
+      {
+        id: 'spagna',
+        ticketNumber: 'Biglietto N° 2027-01',
+        badge: 'Tappa I · Gennaio – Febbraio',
+        nation: 'Spagna',
+        places: 'Madrid sotterranea · Galizia',
+        transport: 'Espresso Iberico Notturno',
+        transportMode: 'land',
+        subtitle: 'Tra cripte metropolitane e fantasmi della memoria',
+        books: [
+          {
+            id: 'esp-1',
+            isFeatured: true,
+            intro: '',
+            author: 'Emilio Carrère',
+            title: 'La torre dei sette gobbi',
+            description: "La Madrid esoterica e pulp dei primi del '900, tra bische clandestine e misteri sotterranei."
+          },
+          {
+            id: 'esp-2',
+            isFeatured: false,
+            intro: 'Alternativa · Gotico sperimentale',
+            author: 'Julián Ríos',
+            title: 'Corteo di ombre',
+            description: 'Un romanzo corale dove le ombre del folklore galiziano raccontano i traumi della Storia.'
+          }
+        ]
+      },
+      {
+        id: 'francia',
+        ticketNumber: 'Biglietto N° 2027-02',
+        badge: 'Tappa II · Marzo – Aprile',
+        nation: 'Francia',
+        places: "Parigi · Salotti d'avanguardia",
+        transport: 'Diligenza Postale del Nord',
+        transportMode: 'land',
+        subtitle: 'La follia psicologica e il sogno perturbante',
+        books: [
+          {
+            id: 'fra-1',
+            isFeatured: true,
+            intro: '',
+            author: 'Guy de Maupassant',
+            title: 'Racconti bianchi, racconti neri, racconti della pazzia',
+            description: 'Il maestro del terrore psicologico: quando la vera casa infestata è la nostra stessa mente.'
+          },
+          {
+            id: 'fra-2',
+            isFeatured: false,
+            intro: 'Alternativa · Atmosfere oniriche e surrealiste',
+            author: 'AA.VV.',
+            title: "Scrittrici dell'inquieto - Vol. 1",
+            description: "Quattro voci femminili d'avanguardia per un gotico fuori dagli schemi."
+          }
+        ]
+      },
+      {
+        id: 'italia',
+        ticketNumber: 'Biglietto N° 2027-03',
+        badge: 'Tappa III · Maggio – Giugno',
+        nation: 'Italia',
+        places: 'Lago Lombardo · Ville isolate · Antiche cripte',
+        transport: 'Diretto dei Laghi',
+        transportMode: 'land',
+        subtitle: 'Palazzi isolati, melodramma macabro e ombre vittoriane',
+        books: [
+          {
+            id: 'ita-1',
+            isFeatured: true,
+            intro: '',
+            author: 'Antonio Fogazzaro',
+            title: 'Malombra',
+            description: "Torna da protagonista dopo essere stato l'alternativa a Udolpho l'anno scorso: una villa sul lago, un segreto di famiglia e il confine sottile tra reincarnazione e follia."
+          },
+          {
+            id: 'ita-2',
+            isFeatured: false,
+            intro: 'Alternativa · Feuilleton che gioca con i cliché del gotico',
+            author: 'Carolina Invernizio',
+            title: 'Il bacio di una morta',
+            description: "Cripte, finte morti e vendette dall'oltretomba in un melodramma macabro e trascinante."
+          },
+          {
+            id: 'ita-3',
+            isFeatured: false,
+            intro: 'Alternativa · Autore contemporaneo venato di weird',
+            author: 'Ivo Torello',
+            title: "Predatori dall'abisso",
+            description: "Un'indagine oscura di fine Ottocento tra nebbie vittoriane e creature dall'abisso."
+          }
+        ]
+      },
+      {
+        id: 'germania',
+        ticketNumber: 'Biglietto N° 2027-04',
+        badge: 'Tappa IV · Luglio – Agosto',
+        nation: 'Germania',
+        places: "Foresta Nera · Botteghe d'automi",
+        transport: 'Carrozza della Selva Oscura',
+        transportMode: 'land',
+        subtitle: 'Il perturbante e le fiabe nere',
+        books: [
+          {
+            id: 'deu-1',
+            isFeatured: true,
+            intro: '',
+            author: 'E.T.A. Hoffmann',
+            title: 'Nel nero abisso della follia',
+            description: "Le radici del Perturbante: automi inquietanti, doppi e allucinazioni romantiche sul bordo dell'abisso."
+          },
+          {
+            id: 'deu-2',
+            isFeatured: false,
+            intro: 'Alternativa · Fiabe oscure senza lieto fine',
+            author: 'Ludwig Tieck',
+            title: 'Fiabe romantiche',
+            description: 'Boschi ostili, maledizioni e follia nel cuore del Romanticismo nero.'
+          }
+        ]
+      },
+      {
+        id: 'regno-unito',
+        ticketNumber: 'Biglietto N° 2027-05',
+        badge: 'Tappa V · Settembre – Ottobre',
+        nation: 'Regno Unito',
+        places: 'Brughiere scozzesi · Salotti spiritici · Ville inglesi',
+        transport: 'Piroscafo della Manica',
+        transportMode: 'sea',
+        subtitle: 'Brughiere, spiritismo vittoriano e crudeltà domestica',
+        books: [
+          {
+            id: 'gbr-1',
+            isFeatured: true,
+            intro: '',
+            author: 'Walter Scott',
+            title: 'La sposa di Lammermoor',
+            description: 'Il gotico romantico scozzese per eccellenza: rovine, antiche profezie e un amore funesto.'
+          },
+          {
+            id: 'gbr-2',
+            isFeatured: false,
+            intro: 'Alternativa · Spiritismo vittoriano',
+            author: 'Florence Marryat',
+            title: "Il messaggio dell'uomo morto",
+            description: "Medium, sedute spiritiche e l'ossessione per i segreti dell'aldilà."
+          },
+          {
+            id: 'gbr-3',
+            isFeatured: false,
+            intro: 'Alternativa · Brivido psicologico moderno',
+            author: 'Susan Hill',
+            title: 'Sono il re del castello',
+            description: "Nessun fantasma, solo una villa isolata e la gelida crudeltà dell'infanzia."
+          }
+        ]
+      },
+      {
+        id: 'irlanda',
+        ticketNumber: 'Biglietto N° 2027-06',
+        badge: 'Tappa VI · Novembre – Dicembre',
+        nation: 'Irlanda',
+        places: "Dublino · Scogliere d'Irlanda · Dimore edoardiane",
+        transport: "Postale del Mare d'Irlanda",
+        transportMode: 'sea',
+        subtitle: 'Patti eterni e presenze spettrali',
+        books: [
+          {
+            id: 'irl-1',
+            isFeatured: true,
+            intro: '',
+            author: 'Charles Robert Maturin',
+            title: "Melmoth l'errante",
+            description: "Sulla scia dell'anno scorso, un altro grande classico fondatore del genere: un patto demoniaco che attraversa i secoli in un labirinto di storie, da gustare senza l'ansia di finirlo entro Capodanno."
+          },
+          {
+            id: 'irl-2',
+            isFeatured: false,
+            intro: 'Alternativa · Raccolta agile di fantasmi',
+            author: 'AA.VV.',
+            title: 'Darkly Fantastic',
+            description: "Un'antologia di spettri e inquietudini edoardiane per chiudere l'anno al crepuscolo."
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'disarmonie_gotiche_grand_tour_2027_def';
+
+    let state = {
+      travelerName: '',
+      stampedStages: {}, // es. { spagna: '09 DIC 2026' }
+      checkedBooks: {}   // es. { 'esp-1': true }
+    };
+
+    let toastTimer = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = {
+            travelerName: typeof parsed.travelerName === 'string' ? parsed.travelerName : '',
+            stampedStages: parsed.stampedStages && typeof parsed.stampedStages === 'object' ? parsed.stampedStages : {},
+            checkedBooks: parsed.checkedBooks && typeof parsed.checkedBooks === 'object' ? parsed.checkedBooks : {}
+          };
+        }
+      } catch (err) {
+        console.warn('Lettura localStorage non disponibile:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Salvataggio localStorage non disponibile:', err);
+      }
+    }
+
+    function formatTodayDate() {
+      const months = ['GEN', 'FEB', 'MAR', 'APR', 'MAG', 'GIU', 'LUG', 'AGO', 'SET', 'OTT', 'NOV', 'DIC'];
+      const now = new Date();
+      const day = String(now.getDate()).padStart(2, '0');
+      return `${day} ${months[now.getMonth()]} ${now.getFullYear()}`;
+    }
+
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      if (!banner || !msgEl) return;
+
+      msgEl.textContent = message;
+      banner.classList.remove('opacity-0');
+      banner.classList.add('opacity-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.remove('opacity-100');
+        banner.classList.add('opacity-0');
+      }, 2100);
+    }
+
+    /**
+     * Genera il timbro postale cremisi inclinato "OBLITERATO" con sigillo circolare inciso
+     */
+    function buildObliteratedStampHtml(nation, dateStr) {
+      return `
+        <div class="crimson-postmark inline-flex items-center gap-3 px-3.5 py-2 rounded-xl border-2 border-waxCrimson bg-waxCrimson/[0.06]">
+          <svg class="w-11 h-11 text-waxCrimson shrink-0" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="22" cy="22" r="19.5" />
+            <circle cx="22" cy="22" r="15.6" stroke-dasharray="2.3 1.9" />
+            <path d="M8 16.5H36M8 27.5H36" stroke-width="1.1" opacity="0.82" />
+            <path d="M22 6.5L23.5 10.5L27.5 12L23.5 13.5L22 17.5L20.5 13.5L16.5 12L20.5 10.5L22 6.5Z" stroke-width="1.05" />
+            <circle cx="22" cy="22" r="2" fill="currentColor" />
+            <path d="M15.5 33.2H28.5" stroke-dasharray="1.8 1.8" />
+          </svg>
+          <div class="text-left leading-tight">
+            <div class="font-gothic text-lg sm:text-xl font-bold tracking-wider uppercase leading-none">
+              OBLITERATO &bull; 2027
+            </div>
+            <div class="font-fell italic text-xs sm:text-[13px] mt-1 font-semibold">
+              ${nation} &bull; ${dateStr}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateHeaderSummary() {
+      const totalStages = STAGES_DATA.length;
+      const totalBooks = STAGES_DATA.reduce((sum, s) => sum + s.books.length, 0);
+
+      const stampedCount = STAGES_DATA.filter(s => Boolean(state.stampedStages[s.id])).length;
+      const booksCount = STAGES_DATA.reduce((sum, s) => {
+        return sum + s.books.filter(b => Boolean(state.checkedBooks[b.id])).length;
+      }, 0);
+
+      document.getElementById('summary-tickets-count').textContent = `${stampedCount} / ${totalStages}`;
+      document.getElementById('summary-books-count').textContent = `${booksCount} / ${totalBooks}`;
+
+      const pct = Math.round(((stampedCount + booksCount) / (totalStages + totalBooks)) * 100);
+      document.getElementById('tour-progress-bar').style.width = `${pct}%`;
+    }
+
+    /**
+     * Renderizza tutti e 6 i biglietti (talloncino SEMPRE in basso sia su desktop che mobile)
+     */
+    function renderAllTickets() {
+      const container = document.getElementById('tickets-list');
+      container.innerHTML = '';
+
+      STAGES_DATA.forEach((stage) => {
+        const isStamped = Boolean(state.stampedStages[stage.id]);
+        const stampDate = state.stampedStages[stage.id] || '';
+        const packedInStage = stage.books.filter(b => Boolean(state.checkedBooks[b.id])).length;
+        const totalInStage = stage.books.length;
+
+        const nationEmblemSvg = ETCHED_ICONS.nations[stage.id] || '';
+        const transportSvg = stage.transportMode === 'sea'
+          ? ETCHED_ICONS.postalVessel
+          : ETCHED_ICONS.steamLocomotive;
+
+        const article = document.createElement('article');
+        article.className = 'vintage-ticket-card';
+
+        // HTML dei libri della tappa
+        const booksHtml = stage.books.map((book) => {
+          const isSelected = Boolean(state.checkedBooks[book.id]);
+
+          const labelHtml = book.isFeatured
+            ? `
+              <div class="mb-1.5">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-waxCrimson text-parchmentLight text-xs font-semibold tracking-wide">
+                  ${ETCHED_ICONS.gothicRosette}
+                  <span>Titolo di punta</span>
+                </span>
+              </div>
+            `
+            : `
+              <p class="italic text-[14.5px] sm:text-[15.5px] text-ironMuted font-semibold mb-1 leading-snug">
+                ${book.intro}
+              </p>
+            `;
+
+          return `
+            <div class="book-option-card ${isSelected ? 'is-selected' : ''} rounded-xl p-3.5 sm:p-4">
+              ${labelHtml}
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <h4 class="text-[1.18rem] sm:text-[1.26rem] text-ironInk leading-snug">
+                    <span class="font-semibold">${book.author}</span>
+                    <span class="text-ironMuted mx-1">&mdash;</span>
+                    <em class="font-fell italic">${book.title}</em>
+                  </h4>
+                  <p class="text-[16px] sm:text-[16.5px] text-ironMuted mt-1 leading-relaxed">
+                    ${book.description}
+                  </p>
+                </div>
+
+                <!-- Pulsante indipendente Scegli / In valigia -->
+                <div class="sm:pt-0.5 shrink-0">
+                  <button
+                    type="button"
+                    data-book-id="${book.id}"
+                    aria-pressed="${isSelected ? 'true' : 'false'}"
+                    class="btn-toggle-book w-full sm:w-auto min-h-[42px] inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-lg font-gothic text-lg font-semibold tracking-wide transition cursor-pointer ${
+                      isSelected
+                        ? 'bg-waxCrimson text-parchmentLight border border-waxCrimson shadow-sm'
+                        : 'bg-parchmentLight hover:bg-white text-ironInk border border-sepiaBorder hover:border-ironInk'
+                    }"
+                  >
+                    ${isSelected ? ETCHED_ICONS.boxChecked : ETCHED_ICONS.boxEmpty}
+                    <span>${isSelected ? 'In valigia' : 'Scegli'}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Testo sintetico del talloncino inferiore
+        const stubNote = packedInStage > 0
+          ? `${packedInStage} ${packedInStage === 1 ? 'lettura scelta' : 'letture scelte'} per questa tappa`
+          : 'Scelta libera: puoi mettere in valigia uno o più libri';
+
+        // Contenuto del Talloncino Inferiore (sempre in basso)
+        const stubHtml = isStamped
+          ? `
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 w-full">
+              <div class="text-center sm:text-left">
+                <span class="block text-[11px] uppercase tracking-[0.18em] text-ironMuted font-semibold">
+                  Talloncino di Convalida &bull; ${stage.ticketNumber}
+                </span>
+                <span class="text-sm text-ironMuted italic">
+                  ${stubNote}
+                </span>
+              </div>
+
+              <div class="flex flex-col items-center sm:items-end gap-1.5">
+                ${buildObliteratedStampHtml(stage.nation, stampDate)}
+                <button
+                  type="button"
+                  data-unstamp-id="${stage.id}"
+                  class="btn-unstamp text-xs text-waxCrimson/85 hover:text-waxCrimson underline decoration-waxCrimson/45 hover:decoration-waxCrimson font-semibold py-0.5 px-1 transition cursor-pointer"
+                >
+                  Annulla timbro
+                </button>
+              </div>
+            </div>
+          `
+          : `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 w-full">
+              <div class="text-center sm:text-left">
+                <span class="block text-[11px] uppercase tracking-[0.18em] text-ironMuted font-semibold">
+                  Talloncino di Convalida &bull; ${stage.ticketNumber}
+                </span>
+                <span class="text-[15px] text-ironMuted italic">
+                  ${stubNote}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                data-stamp-id="${stage.id}"
+                class="btn-stamp w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-xl bg-waxCrimson hover:bg-waxCrimsonHover text-parchmentLight font-gothic text-xl font-semibold tracking-wider shadow-md transition active:scale-[0.99] cursor-pointer shrink-0"
+              >
+                ${ETCHED_ICONS.ticketPunch}
+                <span>Acquista / Timbra Biglietto</span>
+              </button>
+            </div>
+          `;
+
+        article.innerHTML = `
+          <!-- CORPO SUPERIORE DEL BIGLIETTO -->
+          <div class="p-3 sm:p-4 pb-2 sm:pb-2.5">
+            <div class="double-sepia-frame p-3.5 sm:p-5">
+              <span class="engraved-corner ec-tl"></span>
+              <span class="engraved-corner ec-tr"></span>
+              <span class="engraved-corner ec-bl"></span>
+              <span class="engraved-corner ec-br"></span>
+
+              <!-- Riga superiore: Tappa + Contatore letture in valigia -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-sepiaSoft/85">
+                <span class="font-gothic text-lg sm:text-xl font-semibold text-waxCrimson tracking-wider">
+                  ${stage.badge}
+                </span>
+
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs sm:text-[13px] font-semibold border ${
+                  packedInStage > 0
+                    ? 'bg-waxCrimson/10 border-waxCrimson/50 text-waxCrimson'
+                    : 'bg-parchmentDeep/75 border-sepiaBorder/60 text-ironMuted'
+                }">
+                  ${packedInStage}/${totalInStage} letture in valigia
+                </span>
+              </div>
+
+              <!-- Emblema inciso della Nazione + Titolo + Sottotitolo -->
+              <div class="mt-3 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-xl border border-sepiaBorder/80 bg-bookIvory/90 flex items-center justify-center text-ironInk shrink-0 shadow-inner">
+                  ${nationEmblemSvg}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                    <h3 class="font-gothic text-[2.15rem] sm:text-[2.55rem] font-bold text-ironInk tracking-wide leading-none">
+                      ${stage.nation}
+                    </h3>
+                    <span class="font-fell text-xs sm:text-sm text-ironMuted tracking-wide">
+                      ${stage.ticketNumber}
+                    </span>
+                  </div>
+                  <p class="font-fell italic text-[16.5px] sm:text-[18px] text-ironMuted mt-1 leading-snug">
+                    «${stage.subtitle}»
+                  </p>
+                </div>
+              </div>
+
+              <!-- Fascetta Metadati: Luoghi (Rosa dei venti SVG) & Mezzo (Locomotiva / Veliero SVG) -->
+              <div class="mt-3.5 px-3 py-2 rounded-lg bg-parchmentDeep/65 border border-sepiaSoft flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-[14.5px] sm:text-[15px]">
+                <div class="inline-flex items-center gap-1.5 text-ironInk font-semibold">
+                  ${ETCHED_ICONS.compassRose}
+                  <span>${stage.places}</span>
+                </div>
+                <div class="inline-flex items-center gap-1.5 text-ironMuted italic">
+                  ${transportSvg}
+                  <span>${stage.transport}</span>
+                </div>
+              </div>
+
+              <!-- Lista Libri della Tappa -->
+              <div class="mt-4 space-y-2.5">
+                ${booksHtml}
+              </div>
+            </div>
+          </div>
+
+          <!-- PERFORAZIONE ORIZZONTALE CON MEZZE LUNE LATERALI (#131014) -->
+          <div class="ticket-perforation-bar" aria-hidden="true">
+            <span class="ticket-notch-left"></span>
+            <div class="ticket-perforation-dashed"></div>
+            <span class="ticket-notch-right"></span>
+          </div>
+
+          <!-- TALLONCINO DI CONVALIDA SEMPRE IN BASSO -->
+          <div class="ticket-bottom-stub px-4 sm:px-6 pt-2 pb-4 sm:pb-5">
+            ${stubHtml}
+          </div>
+        `;
+
+        container.appendChild(article);
+      });
+
+      bindTicketEvents();
+      updateHeaderSummary();
+    }
+
+    function bindTicketEvents() {
+      // Spunta / rimuovi libro
+      document.querySelectorAll('.btn-toggle-book').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const bookId = btn.getAttribute('data-book-id');
+          if (!bookId) return;
+
+          if (state.checkedBooks[bookId]) {
+            delete state.checkedBooks[bookId];
+            showToast('Libro rimosso dalla valigia');
+          } else {
+            state.checkedBooks[bookId] = true;
+            showToast('Libro messo in valigia');
+          }
+
+          saveState();
+          renderAllTickets();
+        });
+      });
+
+      // Timbra biglietto
+      document.querySelectorAll('.btn-stamp').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const stageId = btn.getAttribute('data-stamp-id');
+          const stage = STAGES_DATA.find(s => s.id === stageId);
+          if (!stage) return;
+
+          state.stampedStages[stageId] = formatTodayDate();
+          saveState();
+          renderAllTickets();
+          showToast(`Biglietto per ${stage.nation} obliterato`);
+        });
+      });
+
+      // Annulla timbro
+      document.querySelectorAll('.btn-unstamp').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const stageId = btn.getAttribute('data-unstamp-id');
+          const stage = STAGES_DATA.find(s => s.id === stageId);
+          if (!stage) return;
+
+          delete state.stampedStages[stageId];
+          saveState();
+          renderAllTickets();
+          showToast(`Timbro annullato per ${stage.nation}`);
+        });
+      });
+    }
+
+    /**
+     * Apre la Modale "Passaporto del Viaggiatore" pronta per lo screenshot Instagram Stories
+     */
+    function openPassportModal() {
+      const modal = document.getElementById('passport-modal');
+      const travelerDisplay = document.getElementById('passport-traveler-display');
+      const visasGrid = document.getElementById('passport-visas-grid');
+      const booksByStageEl = document.getElementById('passport-books-by-stage');
+
+      travelerDisplay.textContent = state.travelerName.trim() || 'Viaggiatore Notturno';
+
+      const stampedCount = STAGES_DATA.filter(s => Boolean(state.stampedStages[s.id])).length;
+      let totalSelectedBooks = 0;
+
+      // Griglia dei 6 visti con incisioni coordinate
+      visasGrid.innerHTML = STAGES_DATA.map((stage) => {
+        const stampDate = state.stampedStages[stage.id];
+        const miniSvg = (ETCHED_ICONS.nations[stage.id] || '').replace('w-9 h-9', 'w-6 h-6');
+
+        if (stampDate) {
+          return `
+            <div class="rounded-lg border-2 border-waxCrimson bg-waxCrimson/10 px-2 py-1.5 text-center flex flex-col items-center">
+              <div class="text-waxCrimson">${miniSvg}</div>
+              <div class="font-gothic text-[15px] font-bold text-waxCrimson leading-tight mt-0.5 truncate w-full">
+                ${stage.nation}
+              </div>
+              <div class="font-fell italic text-[9.5px] text-waxCrimson font-bold leading-tight mt-0.5">
+                OBLITERATO &bull; ${stampDate}
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="rounded-lg border border-dashed border-sepiaBorder/70 bg-bookIvory/60 px-2 py-1.5 text-center flex flex-col items-center opacity-70">
+            <div class="text-ironMuted">${miniSvg}</div>
+            <div class="font-gothic text-[15px] font-semibold text-ironMuted leading-tight mt-0.5 truncate w-full">
+              ${stage.nation}
+            </div>
+            <div class="text-[9.5px] text-ironMuted italic leading-tight mt-0.5">
+              In attesa
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Elenco di tutti i libri spuntati divisi per tappa
+      const stageRows = [];
+      STAGES_DATA.forEach((stage) => {
+        const chosen = stage.books.filter(b => Boolean(state.checkedBooks[b.id]));
+        if (chosen.length > 0) {
+          totalSelectedBooks += chosen.length;
+          const formattedBooks = chosen
+            .map(b => `<span class="font-semibold">${b.author}</span>, <em class="font-fell italic">${b.title}</em>`)
+            .join(' &bull; ');
+          stageRows.push(`
+            <div class="border-b border-sepiaSoft/70 pb-1 last:border-b-0">
+              <span class="font-gothic font-bold text-waxCrimson text-sm mr-1">${stage.nation}:</span>
+              <span class="text-ironInk">${formattedBooks}</span>
+            </div>
+          `);
+        }
+      });
+
+      document.getElementById('passport-stamps-badge').textContent = `${stampedCount}/6 Tappe`;
+      document.getElementById('passport-books-badge').textContent = `${totalSelectedBooks}/14 in valigia`;
+      document.getElementById('passport-books-total').textContent = totalSelectedBooks;
+
+      if (stageRows.length === 0) {
+        booksByStageEl.innerHTML = `
+          <p class="italic text-ironMuted py-1">
+            Nessun libro ancora in valigia. Spunta uno o più titoli sui biglietti delle tappe.
+          </p>
+        `;
+      } else {
+        booksByStageEl.innerHTML = stageRows.join('');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePassportModal() {
+      const modal = document.getElementById('passport-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+
+      const nameInput = document.getElementById('traveler-name-input');
+      nameInput.value = state.travelerName;
+      nameInput.addEventListener('input', (e) => {
+        state.travelerName = e.target.value;
+        saveState();
+      });
+
+      document.getElementById('btn-open-passport').addEventListener('click', openPassportModal);
+      document.getElementById('btn-close-passport').addEventListener('click', closePassportModal);
+      document.getElementById('passport-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'passport-modal') closePassportModal();
+      });
+
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('btn-open-reset').addEventListener('click', () => {
+        resetModal.classList.remove('hidden');
+        resetModal.classList.add('flex');
+      });
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      });
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+        state = { travelerName: '', stampedStages: {}, checkedBooks: {} };
+        nameInput.value = '';
+        saveState();
+        renderAllTickets();
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+        showToast('Passaporto azzerato');
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closePassportModal();
+          resetModal.classList.add('hidden');
+          resetModal.classList.remove('flex');
+        }
+      });
+
+      renderAllTickets();
+    });
+  </script>
+</body>
+</html>
